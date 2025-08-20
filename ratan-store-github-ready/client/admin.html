@@ -1,0 +1,68 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ratan Store Admin</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Admin — Ratan Store</h1>
+    <p class="sub">Add categories & products. This page talks to your API.</p>
+
+    <div class="card">
+      <h3>API & Login</h3>
+      <div class="row">
+        <label>API Base URL
+          <input id="apiBase" placeholder="https://your-backend.onrender.com">
+        </label>
+        <button class="btn" onclick="saveAPI()">Save</button>
+      </div>
+      <div class="row">
+        <label>Username <input id="user" value="admin"></label>
+        <label>Password <input id="pass" type="password" value="ratan123"></label>
+        <button class="btn primary" onclick="login()">Login</button>
+        <span id="loginStatus" class="badge"></span>
+      </div>
+    </div>
+
+    <div class="grid" style="grid-template-columns: 1fr 1fr;">
+      <div class="card">
+        <h3>Add Category</h3>
+        <label>Name <input id="catName"></label>
+        <label>Image <input id="catImg" type="file" accept="image/*"></label>
+        <button class="btn primary" onclick="addCategory()">Add Category</button>
+        <div id="catMsg" class="badge"></div>
+      </div>
+
+      <div class="card">
+        <h3>Add Product</h3>
+        <label>Name <input id="pName"></label>
+        <label>Price <input id="pPrice" type="number"></label>
+        <label>Category <select id="pCat"></select></label>
+        <label>Tags (comma separated) <input id="pTags" placeholder="new,bestseller"></label>
+        <label>Description <textarea id="pDesc"></textarea></label>
+        <label>Image <input id="pImg" type="file" accept="image/*"></label>
+        <button class="btn primary" onclick="addProduct()">Add Product</button>
+        <div id="prodMsg" class="badge"></div>
+      </div>
+    </div>
+
+    <section class="section">
+      <h2>Existing Categories</h2>
+      <div id="catList"></div>
+    </section>
+
+    <section class="section">
+      <h2>Existing Products</h2>
+      <div id="prodList"></div>
+    </section>
+  </div>
+  <script>
+    const API_BASE = localStorage.getItem("API_BASE") || "";
+    document.getElementById("apiBase").value = API_BASE;
+  </script>
+  <script src="admin.js"></script>
+</body>
+</html>

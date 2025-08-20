@@ -1,0 +1,19 @@
+
+:root{--bg:#0b1220;--card:#0f172a;--text:#e5e7eb;--sub:#9ca3af;--primary:#0ea5e9;--radius:1rem}
+*{box-sizing:border-box}
+html,body{margin:0;background:#050a18;color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Inter,Roboto,Arial,sans-serif}
+.container{max-width:1100px;margin:0 auto;padding:1rem}
+h1,h2,h3{margin:.4rem 0}
+.grid{display:grid;gap:1rem}
+.cards{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);padding:1rem}
+.row{display:flex;gap:.6rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.btn{display:inline-block;padding:.6rem 1rem;border:1px solid rgba(255,255,255,.2);border-radius:999px;color:var(--text);text-decoration:none;cursor:pointer}
+.btn.primary{background:linear-gradient(90deg,var(--primary),#38bdf8);border:0;color:#00131b;font-weight:700}
+input,select,textarea{width:100%;padding:.6rem;border-radius:.6rem;border:1px solid rgba(255,255,255,.15);background:#0a1020;color:var(--text)}
+label{font-size:.9rem;color:var(--sub)}
+.section{padding:1.6rem 0}
+img{max-width:100%;border-radius:.7rem}
+.badge{font-size:.75rem;padding:.2rem .5rem;border:1px solid rgba(255,255,255,.2);border-radius:999px;color:var(--sub)}
+.price{font-weight:700;color:#c7d2fe}
+.sub{color:var(--sub)}
